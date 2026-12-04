@@ -4,6 +4,8 @@ Agent Team 通过 `science-research-team` 技能组织多个分工明确的 Agen
 
 它适合需要多个步骤的任务，例如分析一份数据、检查分析是否可靠，再写成报告。操作示例见[用 Agent Team 分析免疫特征](../domains/agent-team-data-analysis.md)。
 
+![内置专家角色](../../images/agent-team/team-roles.png)
+
 ## 怎样开始
 
 确认技能库中的 `science-research-team` 在当前会话可用，然后在聊天中明确提出：

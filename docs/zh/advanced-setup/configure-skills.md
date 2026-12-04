@@ -24,7 +24,9 @@ description: Inspect an uploaded CSV for missing values and duplicate rows, and 
 
 ## 2. 从本地或 Git 导入
 
-打开 **系统配置 → Skills** 的技能库管理视图，在导入菜单中选择文件、文件夹或 Git：
+打开 **设置 → 技能**，在 **添加技能** 菜单中选择上传技能、从 GitHub 导入或从零开始写：
+
+![添加技能菜单](../../images/skills-settings/zh-add-menu.png)
 
 - **本地文件**：选择 `SKILL.md` 或包含技能包的 ZIP。
 - **本地文件夹**：选择技能目录，保留脚本与资料的相对路径。

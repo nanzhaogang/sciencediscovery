@@ -24,7 +24,9 @@ Add `scripts/` or `references/` when needed and reference their relative paths. 
 
 ## 2. Import from local files or Git
 
-Open the library management view in **System settings → Skills** and choose a file, folder, or Git import:
+Open **Settings → Skills** and choose an option from the **Add skill** menu — upload, import from GitHub, or write from scratch:
+
+![Add skill menu](../../images/skills-settings/en-add-menu.png)
 
 - **File**: select `SKILL.md` or a ZIP containing the package.
 - **Folder**: select the skill directory, preserving script and reference paths.

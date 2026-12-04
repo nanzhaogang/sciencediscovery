@@ -22,7 +22,9 @@ Each round proposes a batch of candidates, develops and assesses them, and adds 
 
 ## Choose a template and exploration intensity
 
-Open **System settings → Idea Tree**, select a template and intensity, and save. Changes apply to new research; an existing research task keeps its original settings.
+Open **Settings → Idea Tree**, select a template and intensity, and save. Changes apply to new research; an existing research task keeps its original settings.
+
+![Idea Tree parameters](../../images/idea-tree/parameters-en.png)
 
 | Research template | Assessment focus |
 |---|---|

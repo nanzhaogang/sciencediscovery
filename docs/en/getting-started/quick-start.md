@@ -9,7 +9,7 @@ By the end you will see what separates ScienceDiscovery from a chat tool: not "c
 
 ## Setup: configure a task model
 
-Open **System settings → Model registry**:
+Open **Settings → Models**:
 
 1. choose a preset provider or add one manually;
 2. enter the provider details and API key;
@@ -20,7 +20,7 @@ The first registered model becomes the default task model; change it later under
 
 The key here is your model provider API key. If the model listing fails, first check the API key, provider URL, model ID, and network connection; you can still continue by typing an exact model ID.
 
-Also check the code-execution environment: open **System settings → Local Runner → Scientific environments** and confirm the Python base environment shows **Ready**. A new data directory prepares it in the background after the first start; while it shows **Installing**, wait before you send anything. This walkthrough needs pandas, SciPy and Matplotlib, which the managed environment already includes.
+Also check the code-execution environment: open **Settings → Runtime environments → Scientific environments** and confirm the Python base environment shows **Ready**. A new data directory prepares it in the background after the first start; while it shows **Installing**, wait before you send anything. This walkthrough needs pandas, SciPy and Matplotlib, which the managed environment already includes.
 
 ## 1. Get the data running
 
@@ -58,7 +58,7 @@ Choose **Allow same type** here. The code still runs inside the sandbox, with on
 
 This step brings in knowledge from outside the data: query the literature databases and get an evidence summary whose references you can open one by one.
 
-In the bar under the message box, open **Data connectors** and turn on **PubMed** and **Europe PMC** under **Data sources**. A new Session enables only web access by default, so this is what lets the Agent query the two literature databases.
+Open **Settings → MCP servers** and confirm that **PubMed** and **Europe PMC** are enabled. A new Session enables only web access by default, so this is what lets the Agent query the two literature databases.
 
 Then type `/` and choose `literature-searcher`, `evidence-extractor` and `report-writer`; each appears as a chip in the message box, and naming them in the prompt works as well. Send:
 
@@ -84,7 +84,7 @@ Open two or three references and confirm they say what the summary attributes to
 
 ScienceDiscovery can also reach external tools you choose over MCP. This step uses a public server that needs no installation, account or key, to check the statistical method that step 1 relied on.
 
-Open **System settings → MCP servers → Custom** and choose **Add server**:
+Open **Settings → MCP servers → Custom** and choose **Add server**:
 
 | Field | Value |
 | --- | --- |
@@ -93,7 +93,7 @@ Open **System settings → MCP servers → Custom** and choose **Add server**:
 | URL | `https://mcp.deepwiki.com/mcp` |
 | Authentication | None / request headers, with no headers |
 
-Tick **Enable this MCP server**, select **Save**, then click the server name to expand it and select **Test connection**. Once the status is **Connected**, open **Data connectors** under the message box and turn on **DeepWiki** under **Custom MCP** for the current Session — enabling a server in settings does not give every Session its tools.
+Tick **Enable this MCP server**, select **Save**, then click the server name to expand it and select **Test connection**. Once the status is **Connected**, confirm **DeepWiki** is enabled in **Settings → MCP servers**, then use it from the current Session.
 
 Send:
 
@@ -144,7 +144,7 @@ These are records of what ran, not a description written by the model. In the **
 
 Back in `growth-report.md`, compare the two versions in the **version** selector at the top of the Artifact: version 2 adds the "Where the numbers come from" section, and every value in the tables and test results should be unchanged, because the prompt asked for links, not new calculations. Both versions remain stored, and version 1 still shows the original text and its own provenance.
 
-Finally, revoke the standing grant from step 1: open **System settings → Permissions** and, under **Standing permission grants**, select **Revoke** on the **Run local code** grant. Each Session where you chose **Allow same type** has its own grants, including one per connector tool from the earlier steps; revoking removes a grant from the list, and executions that already ran keep their records and provenance.
+Finally, check the permission left by step 1: open **Request approval** below the composer and confirm the mode is back to **Request approval**. Executions that already ran keep their records and provenance.
 
 ## 6. Turn the workflow into a Skill
 
@@ -156,7 +156,7 @@ An analysis worth repeating should become a Skill. In the Session from step 1, s
 
 The Agent writes a package with a `SKILL.md`, a script and often a report template, tests the script on [`plant-growth.csv`](../../examples/plant-growth.csv) in the sandbox, and finishes by creating a **pending draft**. Nothing is installed yet.
 
-Open **System settings → Skills**, open the draft and read **Review changes**: the `SKILL.md` instructions, the script and any other file can all be edited, which is the point of the review. Leave **Publish to** at **Project Skills** and select **Publish Skill**. Confirming installs the Skill in the Skill catalog as well as in **Project Skills**, so it appears in the Skills list and is selectable in a Session straight away; the Library keeps the versioned archive of what was reviewed.
+Open **Settings → Skills**, open the draft and read **Review changes**: the `SKILL.md` instructions, the script and any other file can all be edited, which is the point of the review. Leave **Publish to** at **Project Skills** and select **Publish Skill**. Confirming installs the Skill in the Skill catalog as well as in **Project Skills**, so it appears in the Skills list and is selectable in a Session straight away; the Library keeps the versioned archive of what was reviewed.
 
 Create a new Session in that Project, upload [`plant-growth.csv`](../../examples/plant-growth.csv) again as in step 1, and send:
 
