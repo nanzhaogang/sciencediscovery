@@ -16,7 +16,7 @@ Complete the [quick start](../getting-started/quick-start.md), start the service
 
 In **Settings → Models**, add an available model with its provider's Base URL, model ID, and API key, then select it for your Project or Session. Enter credentials only in settings, not in task messages. Historical examples used DeepSeek Flash. Other tool-capable models may have different costs, runtimes, and results.
 
-![Model registry](../../images/model.png)
+![Model settings](../../images/model.png)
 
 ### Connectors and retrieval
 
@@ -38,7 +38,7 @@ Availability does not prove that a skill was loaded. You can request suitable sk
 
 **Settings → Specialists** packages instructions, models, skills, and connectors into reusable experts. Defaults are sufficient for a first attempt. If selecting an existing literature specialist, check whether it restricts tools needed by this task.
 
-Scientific memory is optional and can remain off to simplify setup. When enabling it in **System settings → Memory**, the default local-file backend needs no additional service; configure Neo4j only if choosing that backend. Memory helps inspect recorded relationships. It does not guarantee complete evidence for every conclusion or replace source checking. See [ScienceMemory setup](../advanced-setup/science-memory-setup.md).
+Scientific memory is optional and can remain off to simplify setup. When enabling it in **Settings → Scientific memory**, the default local-file backend needs no additional service; configure Neo4j only if choosing that backend. Memory helps inspect recorded relationships. It does not guarantee complete evidence for every conclusion or replace source checking. See [ScienceMemory setup](../advanced-setup/science-memory-setup.md).
 
 ### Execution environment and time
 

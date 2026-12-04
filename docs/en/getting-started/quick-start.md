@@ -20,7 +20,7 @@ The first registered model becomes the default task model; change it later under
 
 The key here is your model provider API key. If the model listing fails, first check the API key, provider URL, model ID, and network connection; you can still continue by typing an exact model ID.
 
-Also check the code-execution environment: open **System settings → Local Runner → Scientific environments** and confirm the Python base environment shows **Ready**. A new data directory prepares it in the background after the first start; while it shows **Installing**, wait before you send anything. This walkthrough needs pandas, SciPy and Matplotlib, which the managed environment already includes.
+Also check the code-execution environment: open **Settings → Runtime environments → Scientific environments** and confirm the Python base environment shows **Ready**. A new data directory prepares it in the background after the first start; while it shows **Installing**, wait before you send anything. This walkthrough needs pandas, SciPy and Matplotlib, which the managed environment already includes.
 
 ## 1. Get the data running
 
@@ -84,7 +84,7 @@ Open two or three references and confirm they say what the summary attributes to
 
 ScienceDiscovery can also reach external tools you choose over MCP. This step uses a public server that needs no installation, account or key, to check the statistical method that step 1 relied on.
 
-Open **System settings → MCP servers → Custom** and choose **Add server**:
+Open **Settings → MCP servers → Custom** and choose **Add server**:
 
 | Field | Value |
 | --- | --- |
