@@ -4,6 +4,8 @@ Agent Team uses the `science-research-team` skill to organize agents with distin
 
 It suits tasks with several stages, such as analyzing a dataset, checking the analysis, and writing a report. See [Analyze immune features with Agent Team](../domains/agent-team-data-analysis.md) for a walkthrough.
 
+![Built-in specialist roles](../../images/agent-team/team-roles-en.png)
+
 ## Start a team task
 
 Make sure `science-research-team` is available to the current conversation in the skill library. Then ask explicitly in chat:
