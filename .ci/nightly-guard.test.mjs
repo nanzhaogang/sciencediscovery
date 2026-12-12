@@ -266,8 +266,12 @@ test('the macOS signing choice is on for the schedule, off for a dispatch, and r
   assert.match(stamp, /if \[\[ "\$\{EVENT\}" == "schedule" \]\]; then\n\s+publish=true\n\s+sign_macos=true/,
     'a scheduled night has to sign by itself: no input exists to ask it to');
   assert.match(stamp, /INPUT_SIGN: \$\{\{ inputs\['sign-macos'\] \}\}/);
-  // It has to reach the reusable workflow, or the decision is decoration.
-  assert.match(jobBlock(nightly, 'gate'), /macos-signed: \$\{\{ needs\.stamp\.outputs\.sign_macos \}\}/);
+  // It has to reach the reusable workflow, or the decision is decoration — and
+  // it has to reach it as a boolean: ci.yml declares `macos-signed` as
+  // `type: boolean`, while a job output is always a string. Handing the output
+  // over uncompared fails the workflow_call at startup and the whole gate never
+  // creates a job (#2452).
+  assert.match(jobBlock(nightly, 'gate'), /macos-signed: \$\{\{ needs\.stamp\.outputs\.sign_macos == 'true' \}\}/);
   // ci.yml must declare it and hand it to the policy step: macos_signed is the
   // only thing the macOS job reads to decide whether it signs.
   const ci = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');

@@ -185,7 +185,12 @@ jobs:
       release-version: ${{ needs.stamp.outputs.version }}
       # Only the desktop installer job reads this; ci.yml's policy clamps it to
       # the daily/release profiles, so a nightly cannot sign by asking twice.
-      macos-signed: ${{ needs.stamp.outputs.sign_macos }}
+      # `sign_macos` is a job output, and a job output is always a string, while
+      # ci.yml declares this input `type: boolean`. Passing the output itself
+      # hands GitHub the string 'false', and the workflow_call fails its input
+      # validation at startup — the whole gate produces no jobs at all. Compare
+      # it here so the caller passes a real boolean (#2452).
+      macos-signed: ${{ needs.stamp.outputs.sign_macos == 'true' }}
 
   st-external:
     name: External ST
