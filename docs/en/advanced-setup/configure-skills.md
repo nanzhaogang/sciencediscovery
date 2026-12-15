@@ -24,7 +24,7 @@ Add `scripts/` or `references/` when needed and reference their relative paths. 
 
 ## 2. Import from local files or Git
 
-Open the library management view in **System settings → Skills** and choose a file, folder, or Git import:
+Open **Skills** in the left rail and, in the library management view, choose a file, folder, or Git import:
 
 - **File**: select `SKILL.md` or a ZIP containing the package.
 - **Folder**: select the skill directory, preserving script and reference paths.
@@ -64,7 +64,7 @@ An Agent self-evolution proposal starts as `pending`. Publishing merges every st
 
 Publication does not enable the skill. Library-only skills are intentionally absent from the **Skills** catalog. To let a Session use them, open **Project settings** or **Session settings → Skill Libraries**, mount the library, and optionally pin a version. A run resolves `head` to a concrete version at start, so later publications do not change a running Session.
 
-To inspect what was published, open **System settings → Skills → Libraries**, select the library and a version, and read the skill ids and descriptions it contains. **View SKILL.md** shows the frozen source and **Download SKILL.md** exports it. A published proposal stays in the proposal list with its status and a link to the version that contains it. Library versions are immutable; rolling back publishes another version rather than editing history.
+To inspect what was published, open the library view in **Skills**, select the library and a version, and read the skill ids and descriptions it contains. **View SKILL.md** shows the frozen source and **Download SKILL.md** exports it. A published proposal stays in the proposal list with its status and a link to the version that contains it. Library versions are immutable; rolling back publishes another version rather than editing history.
 
 - [Scientific MCP and Skills](../core/mcp-skills.md): capabilities included with the product.
 - [Create Specialists](configure-specialists.md): use methods in focused roles.
