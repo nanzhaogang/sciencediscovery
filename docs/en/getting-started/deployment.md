@@ -177,7 +177,7 @@ see [Configure a network proxy](../advanced-setup/configure-network-proxy.md).
 
 ### Change the workspace directory
 
-Open **System settings** in the app, change the data directory, and restart as prompted. Reinstalling also lets
+Open **Settings** in the app, change the data directory, and restart as prompted. Reinstalling also lets
 you pick a different install location.
 
 ### Uninstall
