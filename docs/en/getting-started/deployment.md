@@ -33,7 +33,7 @@ The first launch opens the setup window. Artifacts, intermediate results and the
 The default is `C:\Users\<your user name>\AppData\Local\ScienceDiscovery`, and the window shows **Directory is writable**
 plus the free space on that drive (5 GB or more is recommended). Confirm and select **Next**.
 
-![Choose the research workspace](../../images/install/win-07-workspace.png)
+![Choose the research workspace](../../images/install/win-07-workspace.png?v=20261221)
 
 ### Wait while the environment is prepared
 
@@ -41,7 +41,7 @@ The first launch prepares the Python runtime and its dependencies inside the dat
 a few minutes up to a quarter of an hour depending on disk speed and antivirus software. You can minimize
 the window; the preparation is not interrupted and the window shows the remaining time.
 
-![Preparing the work environment](../../images/install/win-08-preparing.png)
+![Preparing the work environment](../../images/install/win-08-preparing.png?v=20261221)
 
 ### Sign in or configure a model
 
@@ -50,7 +50,7 @@ Once the environment is ready you land on the account sign-in page:
 - **Sign in with a Huawei account** to get credits and use models for free with those credits;
 - **Skip sign-in and configure a custom model** to use your own provider API key.
 
-![Account sign-in](../../images/install/win-09-login.png)
+![Account sign-in](../../images/install/win-09-login.png?v=20261221)
 
 Choosing **Skip sign-in and configure a custom model** opens **Custom model configuration**:
 
@@ -60,15 +60,15 @@ Choosing **Skip sign-in and configure a custom model** opens **Custom model conf
   **Base URL**, **API key** and **Model name**;
 - **Refresh list** fetches the available models again, and **Test timeout (s)** caps how long the connectivity test waits.
 
-![Custom model configuration](../../images/install/win-10-model.png)
+![Custom model configuration](../../images/install/win-10-model.png?v=20261221)
 
-![Provider type](../../images/install/win-10b-provider-list.png)
+![Provider type](../../images/install/win-10b-provider-list.png?v=20261221)
 
-![A custom provider](../../images/install/win-11-provider-custom.png)
+![A custom provider](../../images/install/win-11-provider-custom.png?v=20261221)
 
 Select **Test and continue** when the fields are filled in; the main window opens once the connection succeeds.
 
-![Main window](../../images/install/win-12-home.png)
+![Main window](../../images/install/win-12-home.png?v=20261221)
 
 ## Install and start on Linux
 
