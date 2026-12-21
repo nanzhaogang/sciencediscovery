@@ -31,14 +31,14 @@ Linux 使用预编译单文件发行包：下载后在终端执行一条命令�
 默认目录是 `C:\Users\<你的用户名>\AppData\Local\ScienceDiscovery`，
 下方会显示 **目录可写** 和当前磁盘剩余空间（建议 ≥5 GB）。确认后点击 **下一步**。
 
-![配置研究工作区](../../images/install/win-07-workspace.png)
+![配置研究工作区](../../images/install/win-07-workspace.png?v=20261221)
 
 ### 等待准备工作环境
 
 首次启动要在数据目录中准备 Python 运行时和依赖，可能需要几分钟到十几分钟，取决于磁盘速度与杀毒软件。
 窗口会显示剩余时间；中途可以最小化窗口，准备过程不会中断。
 
-![正在准备工作环境](../../images/install/win-08-preparing.png)
+![正在准备工作环境](../../images/install/win-08-preparing.png?v=20261221)
 
 ### 登录或配置模型
 
@@ -47,7 +47,7 @@ Linux 使用预编译单文件发行包：下载后在终端执行一条命令�
 - **使用华为账号登录**：登录后即可获得积分，并通过积分免费使用模型；
 - **暂不登录，配置自定义模型**：使用自己的模型服务商 API Key。
 
-![账号登录](../../images/install/win-09-login.png)
+![账号登录](../../images/install/win-09-login.png?v=20261221)
 
 选择 **暂不登录，配置自定义模型** 后进入 **自定义模型配置**：
 
@@ -56,15 +56,15 @@ Linux 使用预编译单文件发行包：下载后在终端执行一条命令�
 - 如果要接自建或中转服务，选择 **自定义（手填地址）**，再填写 **接口协议**、**基础 URL**、**API key** 和 **模型名称**；
 - **刷新列表** 可以重新拉取模型列表，**测试时限（秒）** 控制连通性测试的等待时间。
 
-![自定义模型配置](../../images/install/win-10-model.png)
+![自定义模型配置](../../images/install/win-10-model.png?v=20261221)
 
-![服务商类型](../../images/install/win-10b-provider-list.png)
+![服务商类型](../../images/install/win-10b-provider-list.png?v=20261221)
 
-![自定义服务商](../../images/install/win-11-provider-custom.png)
+![自定义服务商](../../images/install/win-11-provider-custom.png?v=20261221)
 
 填写完成后点击 **测试并继续**，连接成功后进入主界面。
 
-![主界面](../../images/install/win-12-home.png)
+![主界面](../../images/install/win-12-home.png?v=20261221)
 
 ## Linux 安装与启动
 
