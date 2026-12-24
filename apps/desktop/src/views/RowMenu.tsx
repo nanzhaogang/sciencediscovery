@@ -80,6 +80,14 @@ export interface MenuState {
   items: MenuItem[];
   /** Sentence shown under the items, for a consequence the label cannot hold. */
   note?: string;
+  /** Hang the panel above `y` rather than below it, for a trigger near the
+   *  bottom edge whose menu has to open upward. */
+  above?: boolean;
+  /** Extra class on the panel, for a menu that has its own surface treatment. */
+  className?: string;
+  /** At least as wide as this, so a menu can line up with the trigger it is
+   *  fused to without clipping a longer localized label. */
+  minWidth?: number;
   x: number;
   y: number;
 }
@@ -212,13 +220,14 @@ export function RowMenu({ menu, onClose }: { menu?: MenuState; onClose: () => vo
   useLayoutEffect(() => {
     const node = ref.current;
     if (!menu || !node) return;
-    node.style.left = `${menu.x}px`;
-    node.style.top = `${menu.y}px`;
     const box = node.getBoundingClientRect();
+    const top = menu.above ? menu.y - box.height : menu.y;
+    node.style.left = `${menu.x}px`;
+    node.style.top = `${top}px`;
     const overflowX = menu.x + box.width - (window.innerWidth - 8);
-    const overflowY = menu.y + box.height - (window.innerHeight - 8);
+    const overflowY = top + box.height - (window.innerHeight - 8);
     if (overflowX > 0) node.style.left = `${Math.max(8, menu.x - box.width)}px`;
-    if (overflowY > 0) node.style.top = `${Math.max(8, menu.y - box.height)}px`;
+    if (overflowY > 0) node.style.top = `${Math.max(8, top - box.height)}px`;
     // `hinted` is in the dependencies so the reset above runs again when the
     // menu's own box has not moved: the hint is drawn over the page, and this
     // keeps a re-clamp from stacking on a previous one.
@@ -387,7 +396,16 @@ export function RowMenu({ menu, onClose }: { menu?: MenuState; onClose: () => vo
   };
 
   const list = (
-    <div className="ctx-menu" ref={ref} role="menu" style={{ left: menu.x, top: menu.y }}>
+    <div
+      className={menu.className === undefined ? "ctx-menu" : `ctx-menu ${menu.className}`}
+      ref={ref}
+      role="menu"
+      style={{
+        left: menu.x,
+        top: menu.y,
+        ...(menu.minWidth === undefined ? {} : { minWidth: menu.minWidth, width: "max-content" }),
+      }}
+    >
       {menu.items.map((item, index) => renderEntry(item, index))}
       {menu.note ? <div className="ctx-note">{menu.note}</div> : null}
     </div>

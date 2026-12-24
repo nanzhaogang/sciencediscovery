@@ -21,6 +21,7 @@ import { readFileSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
+import { takeFeedbackTab } from "../src/feedback/open.js";
 import type { WorkspaceActions } from "../src/app/use-workspace.js";
 import { EN } from "../src/text/en.js";
 import { TEXT } from "../src/text.js";
@@ -442,6 +443,49 @@ test("pressing a project's name folds and unfolds its sessions, and aria-expande
     await act(async () => { fold().props.onClick(); });
     assert.equal(fold().props["aria-expanded"], true);
     assert.ok(drawn().includes("文献综述"), "the Project did not unfold");
+  } finally {
+    if (renderer) await act(async () => renderer!.unmount());
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("信息反馈 opens a two-item menu whose rows pick the dialog's view", async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async () => ({ ok: false })) as unknown as typeof fetch;
+  let renderer: ReactTestRenderer | undefined;
+  try {
+    await act(async () => {
+      renderer = create(
+        <Sidebar actions={actions} projects={[]} recent={[]} resize={sidebarResize()} sessionsByProject={{}} />,
+      );
+    });
+    const entry = () => renderer!.root.findAllByType("button")
+      .find((node) => node.props.className === "side-feedback");
+    assert.ok(entry(), "the sidebar lost its feedback entry");
+    assert.equal(entry()!.props["aria-label"], "信息反馈");
+    assert.equal(entry()!.props["aria-haspopup"], "menu");
+
+    const clickEntry = async () => {
+      await act(async () => {
+        entry()!.props.onClick({
+          currentTarget: { getBoundingClientRect: () => ({ left: 24, top: 640, width: 96, height: 32 }) },
+        });
+      });
+    };
+    await clickEntry();
+    assert.equal(entry()!.props["aria-expanded"], true, "the entry does not report its menu as open");
+    assert.equal(renderer!.root.findAllByProps({ className: "ctx-menu feedback-menu" }).length, 1);
+    const items = () => renderer!.root.findAllByProps({ role: "menuitem" });
+    assert.equal(items().length, 2, "the menu does not offer exactly two rows");
+    assert.ok(JSON.stringify(renderer!.toJSON()).includes("填写反馈"));
+    assert.ok(JSON.stringify(renderer!.toJSON()).includes("我的反馈"));
+
+    await act(async () => { items()[1]!.props.onClick(); });
+    assert.equal(takeFeedbackTab(), "history", "我的反馈 did not open the history view");
+
+    await clickEntry();
+    await act(async () => { items()[0]!.props.onClick(); });
+    assert.equal(takeFeedbackTab(), "compose", "填写反馈 did not open the compose view");
   } finally {
     if (renderer) await act(async () => renderer!.unmount());
     globalThis.fetch = realFetch;

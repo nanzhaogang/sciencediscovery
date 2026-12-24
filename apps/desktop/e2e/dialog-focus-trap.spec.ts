@@ -4,7 +4,7 @@
  * Steps:
  *   1. Open the Desktop browser entry with the deterministic API fixture and one Session.
  *   2. Open the new-project prompt from the sidebar `+`, require 项目名称 — not the header's × — to hold the focus and receive typing, then press Escape and require the 新建项目 control to have it back.
- *   3. Open 我要反馈 and require its body field to hold the focus and receive typing.
+ *   3. Open 信息反馈 → 填写反馈 and require its body field to hold the focus and receive typing.
  *   4. Delete the last feedback record and require the keyboard to stay inside the dialog after a Tab.
  * Environment: Isolated Desktop Vite app with deterministic local API mocks.
  * Type: mocked
@@ -81,6 +81,7 @@ test("the feedback dialog opens on its body field, not on its close button", asy
   // so it is clicked where it stands instead of being revealed by a hover.
   const opener = page.locator(".side-feedback");
   await opener.click();
+  await page.getByRole("menuitem", { name: "填写反馈" }).click();
 
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
@@ -108,8 +109,8 @@ test("deleting the last feedback record keeps the keyboard in the dialog", { tag
   await installMockApi(page, { sessions: [makeSession()] });
   await page.goto("/");
 
-  await page.getByRole("button", { name: "我要反馈" }).click();
-  await page.getByRole("tab", { name: "我的反馈" }).click();
+  await page.getByRole("button", { name: "信息反馈" }).click();
+  await page.getByRole("menuitem", { name: "我的反馈" }).click();
   await page.getByRole("button", { name: "删除" }).click();
   await expect(page.getByText("还没有提交过反馈")).toBeVisible();
 
